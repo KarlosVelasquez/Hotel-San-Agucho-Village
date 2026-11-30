@@ -19,7 +19,7 @@ export const socialLinks = [
 
 export const heroCopy = {
   title: "Hotel",
-  subtitle: "SAN AGUCHO VILLAGE",
+  subtitle: "SAN AGUCHO VILLAGES",
 };
 
 export const roomsCopy = {
@@ -35,22 +35,12 @@ export const roomsItems = [
   {
     id: 1,
     title: "Habitación Deluxe",
-    description: "Amplia, luminosa y con vista panorámica.",
+    description: "Amplia, luminosa y con silla colgante para el descanso.",
   },
   {
     id: 2,
-    title: "Suite Ejecutiva",
-    description: "Espacio premium con área de trabajo y confort total.",
-  },
-  {
-    id: 3,
-    title: "Habitación Familiar",
-    description: "Ideal para familias, cómoda y funcional.",
-  },
-  {
-    id: 4,
-    title: "Estándar",
-    description: "Minimalista, eficiente y acogedora.",
+    title: "Cabaña Loft Familiar",
+    description: "Dos niveles con mezzanine, comedor privado y cocina equipada.",
   },
 ];
 
@@ -62,27 +52,32 @@ export const galleryCopy = {
 export const galleryItemsCopy = [
   {
     id: 1,
-    title: "Lobby principal",
-    description: "Bienvenida elegante con iluminación cálida.",
+    title: "Entrada & Cabalgatas",
+    description: "Bienvenida campestre al atardecer con paseos a caballo.",
   },
   {
     id: 2,
-    title: "Piscina exterior",
-    description: "Relajación total con vista a los jardines.",
+    title: "Zona Húmeda & Jacuzzis",
+    description: "Dos jacuzzis al aire libre rodeados de iluminación cálida.",
   },
   {
     id: 3,
-    title: "Restaurante",
-    description: "Sabores locales con un toque contemporáneo.",
+    title: "Comedor Interior",
+    description: "Ambiente acogedor con detalles artesanales y mesa familiar.",
   },
   {
     id: 4,
-    title: "Spa & bienestar",
-    description: "Momentos de calma y descanso.",
+    title: "Salón Campestre",
+    description: "Amplio comedor techado en madera abierto a la naturaleza.",
   },
   {
     id: 5,
-    title: "Terraza lounge",
-    description: "Atardeceres con ambiente relajado.",
+    title: "Zona Social & Juegos",
+    description: "Mesa de ping-pong, juegos y espacio para compartir.",
+  },
+  {
+    id: 6,
+    title: "Mirador & Paisaje",
+    description: "Balcón panorámico en madera con vista a las montañas.",
   },
 ];

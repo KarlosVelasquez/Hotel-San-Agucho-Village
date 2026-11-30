@@ -1,53 +1,49 @@
-import homeImage from "../assets/images/home.webp";
-import room1Image from "../assets/images/room1.webp";
-import room2Image from "../assets/images/room2.webp";
-import room3Image from "../assets/images/room3.webp";
-import room4Image from "../assets/images/room4.webp";
-import room5Image from "../assets/images/Comedorexterior.webp";
-import room6Image from "../assets/images/Piscina.webp";
-import room7Image from "../assets/images/spa.webp";
-import room8Image from "../assets/images/ambiente.webp";
+import fachadaDiaImage from "../assets/images/hotel/fachada-dia.png";
+import habitacionDeluxeImage from "../assets/images/hotel/habitacion-deluxe.png";
+import cabanaLoftImage from "../assets/images/hotel/cabana-loft.png";
+import entradaCabalgataImage from "../assets/images/hotel/entrada-cabalgata.png";
+import zonaHumedaImage from "../assets/images/hotel/zona-humeda-jacuzzis.png";
+import comedorInteriorImage from "../assets/images/hotel/comedor-interior.png";
+import comedorExteriorImage from "../assets/images/hotel/comedor-exterior.png";
+import zonaJuegosImage from "../assets/images/hotel/zona-juegos.png";
+import miradorMontanasImage from "../assets/images/hotel/mirador-montanas.png";
 
-export const heroImage = homeImage;
+export const heroImage = fachadaDiaImage;
 
 export const rooms = [
   {
     id: 1,
-    image: room1Image,
+    image: habitacionDeluxeImage,
   },
   {
     id: 2,
-    image: room2Image,
-  },
-  {
-    id: 3,
-    image: room3Image,
-  },
-  {
-    id: 4,
-    image: room4Image,
+    image: cabanaLoftImage,
   },
 ];
 
 export const galleryItems = [
   {
     id: 1,
-    image: homeImage,
+    image: entradaCabalgataImage,
   },
   {
     id: 2,
-    image: room6Image,
+    image: zonaHumedaImage,
   },
   {
     id: 3,
-    image: room5Image,
+    image: comedorInteriorImage,
   },
   {
     id: 4,
-    image: room7Image,
+    image: comedorExteriorImage,
   },
   {
     id: 5,
-    image: room8Image,
+    image: zonaJuegosImage,
+  },
+  {
+    id: 6,
+    image: miradorMontanasImage,
   },
 ];

@@ -1,5 +1,6 @@
 import styles from "./HeroSection.module.css";
 import { heroCopy } from "../../data/homeCopy.js";
+import { heroImage } from "../../data/homeData.js";
 
 const HeroSection = ({ heroSectionRef, heroRef, heroTitleRef, heroSubtitleRef }) => (
   <section
@@ -9,7 +10,7 @@ const HeroSection = ({ heroSectionRef, heroRef, heroTitleRef, heroSubtitleRef })
   >
     {/* Imagen responsive para performance móvil */}
     <img
-      src="/assets/images/home.avif"
+      src={heroImage}
       alt="Hotel San Agucho Hero"
       loading="eager"
       fetchPriority="high"
