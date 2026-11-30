@@ -7,7 +7,7 @@ import SocialButtons from "../components/home/SocialButtons.jsx";
 import HeroSection from "../components/home/HeroSection.jsx";
 import RoomsSection from "../components/home/RoomsSection.jsx";
 import GallerySection from "../components/home/GallerySection.jsx";
-import { galleryItems as galleryMedia, heroImage, rooms as roomsMedia } from "../data/homeData.js";
+import { galleryItems as galleryMedia, rooms as roomsMedia } from "../data/homeData.js";
 import { galleryItemsCopy, roomsItems } from "../data/homeCopy.js";
 import styles from "./Home.module.css";
 
@@ -39,8 +39,6 @@ const Home = () => {
   const roomsScrollRef = useRef(null);
   const roomsSectionRef = useRef(null);
   const gallerySectionRef = useRef(null);
-  const roomsEdgeIntentRef = useRef(0);
-  const isSnappingRef = useRef(false);
   const [galleryOrder, setGalleryOrder] = useState(galleryItems);
   const [activeGallery, setActiveGallery] = useState(galleryItems[0]);
 
@@ -71,13 +69,13 @@ const Home = () => {
         }
       );
 
-      // Hero: texto con “peso” al primer scroll (se tarda más en desaparecer).
+      // Hero: texto acompaña el scroll con respuesta ágil.
       const createHeroScrollTrigger = () => ({
         trigger: heroRef.current,
         scroller: mainRef.current,
         start: "top top",
         end: () => `+=${heroRef.current?.offsetHeight || 0}`,
-        scrub: 2.8,
+        scrub: 0.5,
         invalidateOnRefresh: true,
       });
 
@@ -151,74 +149,8 @@ const Home = () => {
         );
       });
 
-      // Snap controlado por evento de scroll (wheel) para transición suave.
-      const scroller = mainRef.current;
-      const sections = Array.from(scroller.querySelectorAll("section"));
-
-      const scrollToSection = (index) => {
-        if (index < 0 || index >= sections.length) return;
-        isSnappingRef.current = true;
-        gsap.to(scroller, {
-          scrollTo: { y: sections[index], autoKill: false },
-          duration: 3,
-          ease: "power2.inOut",
-          onComplete: () => {
-            isSnappingRef.current = false;
-          },
-        });
-      };
-
-      const handleWheel = (event) => {
-        const roomsScroller = roomsScrollRef.current;
-        if (roomsScroller && roomsScroller.contains(event.target)) {
-          const canScrollDown =
-            roomsScroller.scrollTop + roomsScroller.clientHeight <
-            roomsScroller.scrollHeight - 2;
-          const canScrollUp = roomsScroller.scrollTop > 2;
-          const direction = Math.sign(event.deltaY);
-
-          if ((direction > 0 && canScrollDown) || (direction < 0 && canScrollUp)) {
-            roomsEdgeIntentRef.current = 0;
-            return;
-          }
-
-          if (roomsEdgeIntentRef.current === direction) {
-            roomsEdgeIntentRef.current = 0;
-          } else {
-            roomsEdgeIntentRef.current = direction;
-            event.preventDefault();
-            return;
-          }
-        }
-
-        if (isSnappingRef.current) {
-          event.preventDefault();
-          return;
-        }
-
-        const direction = Math.sign(event.deltaY);
-        if (direction === 0) return;
-
-        const currentIndex = sections.reduce((acc, section, index) => {
-          const sectionTop = section.offsetTop;
-          return scroller.scrollTop >= sectionTop - 4 ? index : acc;
-        }, 0);
-
-        const targetIndex = direction > 0 ? currentIndex + 1 : currentIndex - 1;
-        if (targetIndex < 0 || targetIndex >= sections.length) return;
-
-        event.preventDefault();
-        scrollToSection(targetIndex);
-      };
-
-      scroller.addEventListener("wheel", handleWheel, { passive: false });
-
       ScrollTrigger.addEventListener("refresh", () => ScrollTrigger.update());
       ScrollTrigger.refresh();
-
-      return () => {
-        scroller.removeEventListener("wheel", handleWheel);
-      };
     });
 
     return () => ctx.revert();
@@ -227,9 +159,9 @@ const Home = () => {
   const handleNavClick = (targetRef) => {
     if (!targetRef?.current || !mainRef.current) return;
     gsap.to(mainRef.current, {
-      scrollTo: { y: targetRef.current, autoKill: false },
-      duration: 1.4,
-      ease: "power2.inOut",
+      scrollTo: { y: targetRef.current, autoKill: true },
+      duration: 0.7,
+      ease: "power2.out",
     });
   };
 
@@ -247,7 +179,8 @@ const Home = () => {
         heroRef={heroRef}
         heroTitleRef={heroTitleRef}
         heroSubtitleRef={heroSubtitleRef}
-        backgroundImage={heroImage}
+        onExploreRooms={() => handleNavClick(roomsSectionRef)}
+        onExploreGallery={() => handleNavClick(gallerySectionRef)}
       />
       <RoomsSection
         roomsSectionRef={roomsSectionRef}

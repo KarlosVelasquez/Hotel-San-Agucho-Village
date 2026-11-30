@@ -2,36 +2,66 @@ import styles from "./HeroSection.module.css";
 import { heroCopy } from "../../data/homeCopy.js";
 import { heroImage } from "../../data/homeData.js";
 
-const HeroSection = ({ heroSectionRef, heroRef, heroTitleRef, heroSubtitleRef }) => (
+const HeroSection = ({
+  heroSectionRef,
+  heroRef,
+  heroTitleRef,
+  heroSubtitleRef,
+  onExploreRooms,
+  onExploreGallery,
+}) => (
   <section
     className={styles.hero}
     aria-labelledby="hotel-title"
     ref={heroSectionRef}
   >
-    {/* Imagen responsive para performance móvil */}
     <img
       src={heroImage}
-      alt="Hotel San Agucho Hero"
+      alt="Fachada de Hotel San Agucho Village"
+      className={styles.heroMedia}
       loading="eager"
       fetchPriority="high"
-      style={{
-        position: "absolute",
-        inset: 0,
-        width: "100%",
-        height: "100%",
-        objectFit: "cover",
-        zIndex: 0,
-      }}
-      aria-hidden="true"
     />
-    <div className={styles.heroSplitOverlay} aria-hidden="true" />
+    <div className={styles.heroVignette} aria-hidden="true" />
+
     <div ref={heroRef} className={styles.heroContent}>
+      <div className={styles.heroEyebrow}>
+        <span className={styles.eyebrowLine} aria-hidden="true" />
+        <span>Refugio Campestre &amp; Boutique</span>
+      </div>
+
       <h1 id="hotel-title" className={styles.title} ref={heroTitleRef}>
-        {heroCopy.title}
+        <span className={styles.titleKicker}>{heroCopy.title}</span>
+        <span className={styles.titleMain}>{heroCopy.subtitle}</span>
       </h1>
-      <h2 id="hotel-subtitle" className={styles.subtitle} ref={heroSubtitleRef}>
-        {heroCopy.subtitle}
-      </h2>
+
+      <div className={styles.heroFooter} ref={heroSubtitleRef}>
+        <p className={styles.heroLead}>
+          Arquitectura cálida, naturaleza abierta y hospitalidad diseñada para
+          el descanso absoluto.
+        </p>
+
+        <div className={styles.heroActions}>
+          {onExploreRooms && (
+            <button
+              type="button"
+              className={styles.primaryCta}
+              onClick={onExploreRooms}
+            >
+              Explorar habitaciones
+            </button>
+          )}
+          {onExploreGallery && (
+            <button
+              type="button"
+              className={styles.secondaryCta}
+              onClick={onExploreGallery}
+            >
+              Recorrer espacios
+            </button>
+          )}
+        </div>
+      </div>
     </div>
   </section>
 );

@@ -6,7 +6,6 @@ const GallerySection = ({
   activeGallery,
   galleryOrder,
   setActiveGallery,
-  setGalleryOrder,
 }) => (
   <section
     className={styles.gallery}
@@ -20,6 +19,7 @@ const GallerySection = ({
     >
       <div className={styles.galleryInner}>
         <header className={styles.galleryHeader}>
+          <span className={styles.sectionEyebrow}>Experiencia &amp; Entorno</span>
           <h2 id="gallery-title" className={styles.galleryTitle}>
             {galleryCopy.title}
           </h2>
@@ -28,34 +28,37 @@ const GallerySection = ({
 
         <div className={styles.galleryContent}>
           <div className={styles.galleryActive} aria-live="polite">
+            <span className={styles.activeIndex}>
+              ESPACIO 0{activeGallery.id} / 0{galleryOrder.length}
+            </span>
             <h3 className={styles.galleryActiveTitle}>{activeGallery.title}</h3>
             <p className={styles.galleryActiveText}>{activeGallery.description}</p>
           </div>
 
           <div className={styles.galleryGrid}>
-            {galleryOrder.map((item) => (
-              <button
-                key={item.id}
-                type="button"
-                className={`${styles.galleryItem} ${
-                  item.id === activeGallery.id ? styles.galleryItemActive : ""
-                }`}
-                onClick={() => {
-                  setActiveGallery(item);
-                  setGalleryOrder((prev) => {
-                    const next = prev.filter((entry) => entry.id !== item.id);
-                    return [item, ...next];
-                  });
-                }}
-                aria-pressed={item.id === activeGallery.id}
-              >
-                <span
-                  className={styles.galleryThumb}
-                  style={{ backgroundImage: `url(${item.image})` }}
-                />
-                <span className={styles.galleryItemLabel}>{item.title}</span>
-              </button>
-            ))}
+            {galleryOrder.map((item) => {
+              const isActive = item.id === activeGallery.id;
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  className={`${styles.galleryItem} ${
+                    isActive ? styles.galleryItemActive : ""
+                  }`}
+                  onClick={() => setActiveGallery(item)}
+                  aria-pressed={isActive}
+                >
+                  <div className={styles.thumbWrapper}>
+                    <span
+                      className={styles.galleryThumb}
+                      style={{ backgroundImage: `url(${item.image})` }}
+                    />
+                    <span className={styles.itemNumber}>0{item.id}</span>
+                  </div>
+                  <span className={styles.galleryItemLabel}>{item.title}</span>
+                </button>
+              );
+            })}
           </div>
         </div>
       </div>

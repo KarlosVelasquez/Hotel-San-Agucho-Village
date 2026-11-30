@@ -19,7 +19,7 @@ export const socialLinks = [
 
 export const heroCopy = {
   title: "Hotel",
-  subtitle: "SAN AGUCHO VILLAGES",
+  subtitle: "SAN AGUCHO VILLAGE",
 };
 
 export const roomsCopy = {

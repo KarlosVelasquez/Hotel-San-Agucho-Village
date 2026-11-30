@@ -1,16 +1,10 @@
 .home {
   height: 100vh;
   overflow-y: auto;
-  scroll-behavior: smooth;
-  scroll-snap-type: none;
-  background-color: #0c0c0c;
-  color: #f5f2ee;
-  font-family: "Work Sans", "Segoe UI", system-ui, sans-serif;
+  overflow-x: hidden;
+  scroll-behavior: auto;
+  background-color: var(--bg-obsidian);
+  color: var(--text-ivory);
+  font-family: var(--font-sans);
   position: relative;
-}
-
-@media (min-width: 768px) {
-  .home {
-    scroll-snap-type: none;
-  }
 }

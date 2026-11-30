@@ -1,13 +1,25 @@
 :root {
-  font-family: "Work Sans", "Segoe UI", system-ui, sans-serif;
+  --font-sans: "Work Sans", "Segoe UI", system-ui, sans-serif;
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --bg-obsidian: #0b0a09;
+  --bg-elevated: #141210;
+  --bg-glass: rgba(14, 12, 10, 0.72);
+  --text-ivory: #f6f2eb;
+  --text-muted: rgba(246, 242, 235, 0.74);
+  --accent-gold: #c9a96e;
+  --accent-gold-soft: rgba(201, 169, 110, 0.18);
+  --border-hairline: rgba(201, 169, 110, 0.26);
+  --border-subtle: rgba(246, 242, 235, 0.12);
+
+  font-family: var(--font-sans);
   line-height: 1.5;
   font-weight: 400;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  background-color: #0c0c0c;
-  color: #f5f2ee;
+  background-color: var(--bg-obsidian);
+  color: var(--text-ivory);
 }
 
 * {
@@ -23,7 +35,7 @@ body,
 body {
   margin: 0;
   min-width: 320px;
-  background-color: #0c0c0c;
+  background-color: var(--bg-obsidian);
   overflow: hidden;
 }
 
@@ -31,5 +43,3 @@ img {
   max-width: 100%;
   display: block;
 }
-
-
