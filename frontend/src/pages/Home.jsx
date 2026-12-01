@@ -6,6 +6,7 @@ import SectionNav from "../components/home/SectionNav.jsx";
 import SocialButtons from "../components/home/SocialButtons.jsx";
 import HeroSection from "../components/home/HeroSection.jsx";
 import RoomsSection from "../components/home/RoomsSection.jsx";
+import RoomDetailModal from "../components/home/RoomDetailModal.jsx";
 import GallerySection from "../components/home/GallerySection.jsx";
 import { galleryItems as galleryMedia, rooms as roomsMedia } from "../data/homeData.js";
 import { galleryItemsCopy, roomsItems } from "../data/homeCopy.js";
@@ -41,6 +42,7 @@ const Home = () => {
   const gallerySectionRef = useRef(null);
   const [galleryOrder, setGalleryOrder] = useState(galleryItems);
   const [activeGallery, setActiveGallery] = useState(galleryItems[0]);
+  const [selectedRoom, setSelectedRoom] = useState(null);
 
   useEffect(() => {
     const ctx = gsap.context(() => {
@@ -187,6 +189,7 @@ const Home = () => {
         roomsScrollRef={roomsScrollRef}
         roomsRef={roomsRef}
         rooms={rooms}
+        onSelectRoom={setSelectedRoom}
       />
       <GallerySection
         gallerySectionRef={gallerySectionRef}
@@ -194,6 +197,10 @@ const Home = () => {
         galleryOrder={galleryOrder}
         setActiveGallery={setActiveGallery}
         setGalleryOrder={setGalleryOrder}
+      />
+      <RoomDetailModal
+        room={selectedRoom}
+        onClose={() => setSelectedRoom(null)}
       />
     </main>
   );
